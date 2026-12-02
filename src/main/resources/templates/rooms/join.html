@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Room | Quiz Arena</title>
+
+    <link rel="stylesheet" th:href="@{/css/room.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="room-page">
+
+    <header class="room-header">
+        <a th:href="@{/dashboard}" class="brand">QUIZ ARENA</a>
+        <a th:href="@{/dashboard}" class="back-link">← Dashboard</a>
+    </header>
+
+    <main class="room-card">
+
+        <div class="room-icon">🚀</div>
+
+        <p class="eyebrow">ENTER THE BATTLE</p>
+
+        <h1>Join a Room</h1>
+
+        <p class="subtitle">
+            Enter the room code shared by your friend and join the quiz battle.
+        </p>
+
+        <div th:if="${errorMessage}"
+             class="alert error"
+             th:text="${errorMessage}"></div>
+
+        <form th:action="@{/rooms/join}"
+              th:object="${joinRoomRequest}"
+              method="post">
+
+            <label for="roomCode">Room Code</label>
+
+            <input
+                type="text"
+                id="roomCode"
+                th:field="*{roomCode}"
+                placeholder="ENTER 6-CHARACTER CODE"
+                maxlength="6"
+                minlength="6"
+                autocomplete="off"
+                required
+                style="text-transform: uppercase; letter-spacing: 5px; text-align: center;">
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('roomCode')}"
+               th:errors="*{roomCode}"></p>
+
+            <button type="submit" class="primary-btn">
+                Join Battle
+            </button>
+
+        </form>
+
+        <p class="footer-text">
+            Make sure you enter the correct room code.
+        </p>
+
+    </main>
+
+</div>
+</body>
+</html>

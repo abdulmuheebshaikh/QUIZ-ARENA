@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rooms | Quiz Arena</title>
+    <link rel="stylesheet" th:href="@{/css/room.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="room-page">
+
+    <header class="room-header">
+        <a th:href="@{/dashboard}" class="brand">QUIZ ARENA</a>
+        <a th:href="@{/dashboard}" class="back-link">← Dashboard</a>
+    </header>
+
+    <main style="max-width:850px; margin:65px auto;">
+
+        <div style="text-align:center; margin-bottom:35px;">
+            <p class="eyebrow">YOUR MULTIPLAYER ACTIVITY</p>
+            <h1 style="color:white; font-size:32px;">My Rooms</h1>
+            <p class="subtitle">View and return to your quiz rooms.</p>
+        </div>
+
+        <div th:if="${rooms == null or #lists.isEmpty(rooms)}"
+             class="room-card" style="margin:0 auto;">
+            <div class="room-icon">🎮</div>
+            <h2 style="color:white;">No Rooms Yet</h2>
+            <p class="subtitle">You haven't joined or created any rooms yet.</p>
+            <a th:href="@{/rooms/create}" class="primary-btn"
+               style="display:block; box-sizing:border-box; text-decoration:none;">
+                Create Your First Room
+            </a>
+        </div>
+
+        <div th:if="${rooms != null and !#lists.isEmpty(rooms)}">
+
+            <div th:each="room : ${rooms}"
+                 style="background:#151b30; border:1px solid #384365;
+                        border-radius:15px; padding:22px; margin-bottom:16px;">
+
+                <div style="display:flex; justify-content:space-between;
+                            align-items:center; gap:15px; flex-wrap:wrap;">
+
+                    <div>
+                        <p style="color:#8994b1; font-size:11px; letter-spacing:2px;">
+                            ROOM CODE
+                        </p>
+
+                        <h2 style="color:#65caff; letter-spacing:4px; margin:8px 0;"
+                            th:text="${room.roomCode}">
+                            ABC123
+                        </h2>
+
+                        <p style="color:#c5c9dc; font-size:13px;">
+                            Host:
+                            <span th:text="${room.hostUsername}">host</span>
+                        </p>
+                    </div>
+
+                    <div style="text-align:right;">
+                        <p style="color:#70e5b0; font-weight:bold;"
+                           th:text="${room.status}">
+                            WAITING
+                        </p>
+
+                        <p style="color:#aeb7d0; font-size:13px; margin-top:8px;">
+                            <span th:text="${room.currentPlayers}">1</span>
+                            /
+                            <span th:text="${room.maxPlayers}">4</span>
+                            Players
+                        </p>
+
+                        <p th:if="${room.host}"
+                           style="color:#65caff; font-size:11px; margin-top:6px;">
+                            YOU ARE HOST
+                        </p>
+                    </div>
+                </div>
+
+                <a th:href="@{/rooms/{code}(code=${room.roomCode})}"
+                   style="display:block; text-align:center; margin-top:20px;
+                          padding:12px; border-radius:9px;
+                          background:linear-gradient(100deg,#326bff,#923cff);
+                          color:white; text-decoration:none; font-weight:bold;">
+                    Open Room
+                </a>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>

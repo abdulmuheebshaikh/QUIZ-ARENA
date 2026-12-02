@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Lobby | Quiz Arena</title>
+    <link rel="stylesheet" th:href="@{/css/room.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="room-page">
+
+    <header class="room-header">
+        <a th:href="@{/dashboard}" class="brand">QUIZ ARENA</a>
+        <a th:href="@{/dashboard}" class="back-link">← Dashboard</a>
+    </header>
+
+    <main class="room-card" style="max-width: 650px;">
+
+        <div class="room-icon">⚔️</div>
+        <p class="eyebrow">MULTIPLAYER BATTLE</p>
+        <h1>Room Lobby</h1>
+        <p class="subtitle">Invite your friends and get ready for the battle!</p>
+
+        <div th:if="${successMessage}" class="alert"
+             style="background: rgba(40,200,130,.12); color:#70e5b0;"
+             th:text="${successMessage}"></div>
+
+        <div th:if="${errorMessage}" class="alert error"
+             th:text="${errorMessage}"></div>
+
+        <section style="background:#10172c; padding:22px; border-radius:14px; margin-bottom:25px;">
+            <p style="color:#aeb7d0; font-size:12px; letter-spacing:2px;">
+                ROOM CODE
+            </p>
+
+            <h1 style="color:#65caff; letter-spacing:8px; font-size:36px;"
+                th:text="${lobby.roomCode}">ABC123</h1>
+
+            <p style="color:#aeb7d0; font-size:13px;">
+                Share this code with your friends.
+            </p>
+        </section>
+
+        <div style="display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; margin-bottom:20px;">
+            <div>
+                <p style="color:#aeb7d0; font-size:12px;">PLAYERS</p>
+                <h2 style="color:white;">
+                    <span th:text="${lobby.currentPlayers}">1</span>
+                    /
+                    <span th:text="${lobby.maxPlayers}">4</span>
+                </h2>
+            </div>
+
+            <div>
+                <p style="color:#aeb7d0; font-size:12px;">STATUS</p>
+                <h3 style="color:#70e5b0;" th:text="${lobby.status}">WAITING</h3>
+            </div>
+        </div>
+
+        <h2 style="text-align:left; color:white; font-size:19px; margin-bottom:15px;">
+            Players in Room
+        </h2>
+
+        <div th:each="player, stat : ${lobby.participants}"
+             style="display:flex; justify-content:space-between; align-items:center;
+                    gap:10px; padding:15px; margin-bottom:10px;
+                    background:#10172c; border:1px solid #293653;
+                    border-radius:12px; text-align:left;">
+
+            <div>
+                <strong style="color:white;" th:text="${player.fullName}">
+                    Player Name
+                </strong>
+
+                <p style="color:#8994b1; font-size:12px; margin-top:5px;"
+                   th:text="${player.username}">
+                    username
+                </p>
+            </div>
+
+            <div style="text-align:right;">
+                <span th:if="${player.host}"
+                      style="color:#65caff; font-size:11px; font-weight:bold;">
+                    HOST
+                </span>
+
+                <span th:if="${player.currentUser}"
+                      style="display:block; color:#70e5b0; font-size:11px; margin-top:5px;">
+                    YOU
+                </span>
+            </div>
+        </div>
+
+        <p style="color:#8994b1; font-size:12px; margin:20px 0;"
+           th:if="${lobby.currentPlayers < lobby.maxPlayers}">
+            Waiting for more players to join...
+        </p>
+
+        <p style="color:#70e5b0; font-size:13px; margin:20px 0;"
+           th:if="${lobby.currentPlayers == lobby.maxPlayers}">
+            Room is full. All players have joined!
+        </p>
+
+        <form th:if="${lobby.host and lobby.status.name() == 'WAITING'}"
+              th:action="@{/rooms/{code}/start(code=${lobby.roomCode})}"
+              method="post">
+            <button type="submit" class="primary-btn">
+                Start Quiz
+            </button>
+        </form>
+
+        <p th:if="${lobby.status.name() == 'IN_PROGRESS'}"
+           style="color:#65caff; margin-top:20px;">
+            The room has started. Quiz gameplay will be added in the next stage.
+        </p>
+
+        <form th:action="@{/rooms/{code}/leave(code=${lobby.roomCode})}"
+              method="post">
+            <button type="submit"
+                    style="width:100%; margin-top:15px; padding:13px;
+                           background:#292d42; color:#ff9da8;
+                           border:1px solid #70404b; border-radius:10px;
+                           cursor:pointer;">
+                Leave Room
+            </button>
+        </form>
+
+    </main>
+</div>
+</body>
+</html>

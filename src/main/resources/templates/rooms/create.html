@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Room | Quiz Arena</title>
+
+    <link rel="stylesheet" th:href="@{/css/room.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="room-page">
+
+    <header class="room-header">
+        <a th:href="@{/dashboard}" class="brand">QUIZ ARENA</a>
+        <a th:href="@{/dashboard}" class="back-link">← Dashboard</a>
+    </header>
+
+    <main class="room-card">
+        <div class="room-icon">⚔️</div>
+
+        <p class="eyebrow">MULTIPLAYER BATTLE</p>
+        <h1>Create a Room</h1>
+        <p class="subtitle">
+            Create your own quiz room and invite friends to compete.
+        </p>
+
+        <div th:if="${errorMessage}" class="alert error"
+             th:text="${errorMessage}"></div>
+
+        <form th:action="@{/rooms/create}"
+              th:object="${createRoomRequest}"
+              method="post">
+
+            <label for="maxPlayers">Maximum Players</label>
+
+            <select id="maxPlayers" th:field="*{maxPlayers}">
+                <option value="2">2 Players</option>
+                <option value="4">4 Players</option>
+                <option value="6">6 Players</option>
+                <option value="8">8 Players</option>
+                <option value="10">10 Players</option>
+                <option value="15">15 Players</option>
+                <option value="20">20 Players</option>
+            </select>
+
+            <p class="field-error"
+               th:if="${#fields.hasErrors('maxPlayers')}"
+               th:errors="*{maxPlayers}"></p>
+
+            <button type="submit" class="primary-btn">
+                Create Battle Room
+            </button>
+        </form>
+
+        <p class="footer-text">
+            Your room will receive a unique 6-character code.
+        </p>
+    </main>
+
+</div>
+</body>
+</html>

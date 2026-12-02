@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quiz Arena - Challenge friends, compete in real-time technical quiz battles, and climb the leaderboard.">
+    <title>Quiz Arena | Enter the Battle</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">Q</span>
+        <span>QUIZ<span class="brand-highlight">ARENA</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+            <span id="themeIcon">☀️</span>
+        </button>
+        <a href="/login" class="btn btn-outline">Log In</a>
+        <a href="/register" class="btn btn-primary">Get Started <span>→</span></a>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                THE ULTIMATE MULTIPLAYER QUIZ EXPERIENCE
+            </div>
+
+            <h1>
+                THINK FAST.<br>
+                PLAY SMART.<br>
+                <span class="gradient-text">WIN THE BATTLE.</span>
+            </h1>
+
+            <p class="hero-description">
+                Challenge your friends, test your technical knowledge,
+                and compete in real-time quiz battles. Every second counts.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/register" class="btn btn-primary btn-large">
+                    Start Playing <span>→</span>
+                </a>
+                <a href="#how-it-works" class="btn btn-outline btn-large">
+                    Explore Arena
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>REAL-TIME</strong>
+                    <span>Multiplayer battles</span>
+                </div>
+                <div>
+                    <strong>4 OPTIONS</strong>
+                    <span>One correct answer</span>
+                </div>
+                <div>
+                    <strong>ONE WINNER</strong>
+                    <span>Prove your skills</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-glow"></div>
+
+            <div class="battle-card">
+                <div class="battle-header">
+                    <span class="battle-label">LIVE BATTLE</span>
+                    <span class="battle-status">
+                        <span class="live-dot"></span> ARENA ACTIVE
+                    </span>
+                </div>
+
+                <div class="question-number">QUESTION 03 / 10</div>
+                <h2>Which language runs directly in a web browser?</h2>
+
+                <div class="answer-option correct">
+                    <span class="option-letter">A</span>
+                    JavaScript
+                    <span class="option-check">✓</span>
+                </div>
+
+                <div class="answer-option">
+                    <span class="option-letter">B</span>
+                    C++
+                </div>
+
+                <div class="answer-option">
+                    <span class="option-letter">C</span>
+                    Java
+                </div>
+
+                <div class="answer-option">
+                    <span class="option-letter">D</span>
+                    Python
+                </div>
+
+                <div class="battle-footer">
+                    <span>⚡ SPEED BONUS ACTIVE</span>
+                    <span>TIME: 00:18</span>
+                </div>
+            </div>
+
+            <div class="floating-score score-one">
+                <span>🏆</span>
+                <div>
+                    <strong>+150 XP</strong>
+                    <small>Great answer!</small>
+                </div>
+            </div>
+
+            <div class="floating-score score-two">
+                <span>⚡</span>
+                <div>
+                    <strong>POWER UP</strong>
+                    <small>Double points</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features section" id="features">
+        <div class="section-heading">
+            <span class="section-tag">WHY QUIZ ARENA?</span>
+            <h2>More Than Just a <span class="gradient-text">Quiz.</span></h2>
+            <p>Experience competitive learning with exciting multiplayer features.</p>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <h3>Real-Time Battles</h3>
+                <p>Compete against other players in live multiplayer technical quiz matches.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Speed Challenges</h3>
+                <p>Answer quickly, earn speed bonuses, and stay ahead of your opponents.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Power-Ups</h3>
+                <p>Use special abilities strategically to change the direction of a battle.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Global Leaderboard</h3>
+                <p>Track your performance and compete for a place among the top players.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Technical Categories</h3>
+                <p>Test your knowledge in programming, databases, computer science, and more.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Play With Friends</h3>
+                <p>Create a private room and invite friends to join your quiz competition.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="how-section section" id="how-it-works">
+        <div class="section-heading">
+            <span class="section-tag">GET INTO THE GAME</span>
+            <h2>Three Steps to <span class="gradient-text">Victory.</span></h2>
+            <p>Getting started is simple. Your next battle is waiting.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-icon">👤</div>
+                <h3>Create Your Account</h3>
+                <p>Register and build your player profile.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-icon">🎮</div>
+                <h3>Join a Battle</h3>
+                <p>Create a room or join an available match.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-icon">🥇</div>
+                <h3>Claim Victory</h3>
+                <p>Score points, beat opponents, and climb the rankings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="about">
+        <div class="cta-content">
+            <span class="section-tag">YOUR ARENA. YOUR RULES.</span>
+            <h2>Ready to Prove Your Skills?</h2>
+            <p>The next champion could be you. Enter Quiz Arena and start competing.</p>
+            <a href="/register" class="btn btn-primary btn-large">
+                Join the Arena <span>→</span>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="brand">
+        <span class="brand-icon">Q</span>
+        <span>QUIZ<span class="brand-highlight">ARENA</span></span>
+    </a>
+    <p>Think Fast. Play Smart. Win the Battle.</p>
+    <span class="copyright">© 2026 Quiz Arena. All rights reserved.</span>
+</footer>
+
+<script th:src="@{/js/theme.js}"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your Quiz Arena player account and join real-time technical quiz battles.">
+    <title>Register | Quiz Arena</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body class="auth-page">
+
+<header class="navbar auth-navbar">
+    <a th:href="@{/}" class="brand">
+        <span class="brand-icon">Q</span>
+        <span>QUIZ<span class="brand-highlight">ARENA</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+            <span id="themeIcon">☀️</span>
+        </button>
+        <a th:href="@{/}" class="btn btn-outline nav-home-link">Home</a>
+        <a th:href="@{/login}" class="btn btn-primary">Log In</a>
+    </div>
+</header>
+
+<main class="auth-main">
+    <div class="auth-shell">
+        <section class="auth-showcase">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                PLAYER REGISTRATION
+            </div>
+
+            <h1>
+                BUILD YOUR<br>
+                <span class="gradient-text">ARENA IDENTITY.</span>
+            </h1>
+
+            <p class="auth-showcase-desc">
+                Create your Quiz Arena profile to host rooms, trigger tactical power-ups,
+                and climb the technical leaderboard.
+            </p>
+
+            <div class="auth-perks">
+                <div class="auth-perk">
+                    <div class="auth-perk-icon">⚔️</div>
+                    <div>
+                        <strong>Real-Time Quiz Battles</strong>
+                        <span>Compete head-to-head in live multiplayer rooms</span>
+                    </div>
+                </div>
+
+                <div class="auth-perk">
+                    <div class="auth-perk-icon">⚡</div>
+                    <div>
+                        <strong>Tactical Power-Ups</strong>
+                        <span>Use 50/50, Extra Time, and Double Points</span>
+                    </div>
+                </div>
+
+                <div class="auth-perk">
+                    <div class="auth-perk-icon">🏆</div>
+                    <div>
+                        <strong>Track Every Victory</strong>
+                        <span>Save your match history and rise in the rankings</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card" aria-labelledby="registerHeading">
+            <div class="auth-card-header">
+                <span class="auth-card-tag">NEW CHALLENGER</span>
+                <h2 id="registerHeading">Create Account</h2>
+                <p>Enter your details below to join Quiz Arena.</p>
+            </div>
+
+            <div th:if="${error}" class="auth-alert auth-alert-error" role="alert">
+                <span class="auth-alert-icon">!</span>
+                <span th:text="${error}">Registration error</span>
+            </div>
+
+            <form th:action="@{/register}" th:object="${registerRequest}" method="post" class="auth-form" novalidate>
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            th:field="*{fullName}"
+                            class="form-input"
+                            th:classappend="${#fields.hasErrors('fullName')} ? ' input-error'"
+                            placeholder="e.g. Alex Mercer"
+                            autocomplete="name"
+                            autofocus>
+                        <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            th:field="*{username}"
+                            class="form-input"
+                            th:classappend="${#fields.hasErrors('username')} ? ' input-error'"
+                            placeholder="3 to 50 characters"
+                            autocomplete="username">
+                        <p class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        th:field="*{email}"
+                        class="form-input"
+                        th:classappend="${#fields.hasErrors('email')} ? ' input-error'"
+                        placeholder="player@example.com"
+                        autocomplete="email">
+                    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            th:field="*{password}"
+                            class="form-input has-toggle"
+                            th:classappend="${#fields.hasErrors('password')} ? ' input-error'"
+                            placeholder="8 to 72 characters"
+                            autocomplete="new-password">
+                        <button type="button" class="password-toggle" data-target="password" aria-label="Show password">
+                            SHOW
+                        </button>
+                    </div>
+                    <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            th:field="*{confirmPassword}"
+                            class="form-input has-toggle"
+                            th:classappend="${#fields.hasErrors('confirmPassword')} ? ' input-error'"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password">
+                        <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show confirm password">
+                            SHOW
+                        </button>
+                    </div>
+                    <p class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    Create Player Account <span>→</span>
+                </button>
+            </form>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a th:href="@{/login}">Log in here</a>
+            </p>
+        </section>
+    </div>
+</main>
+
+<script th:src="@{/js/theme.js}"></script>
+<script>
+    document.querySelectorAll(".password-toggle").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const input = document.getElementById(button.getAttribute("data-target"));
+            if (!input) return;
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+            button.textContent = isHidden ? "HIDE" : "SHOW";
+            button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        });
+    });
+</script>
+</body>
+</html>

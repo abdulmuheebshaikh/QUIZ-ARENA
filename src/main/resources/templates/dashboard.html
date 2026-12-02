@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quiz Arena Player Dashboard">
+    <title>Player Dashboard | Quiz Arena</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body class="dashboard-page">
+
+<header class="navbar dash-navbar">
+    <a th:href="@{/}" class="brand">
+        <span class="brand-icon">Q</span>
+        <span>QUIZ<span class="brand-highlight">ARENA</span></span>
+    </a>
+
+    <div class="nav-actions">
+        <div class="dash-user-pill" title="Signed-in player">
+            <span class="live-dot"></span>
+            <span sec:authentication="name">player@example.com</span>
+        </div>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+            <span id="themeIcon">☀️</span>
+        </button>
+
+        <form th:action="@{/logout}" method="post" class="dash-logout-form">
+            <button type="submit" class="btn btn-logout">Log Out</button>
+        </form>
+    </div>
+</header>
+
+<main class="dash-main">
+
+    <section class="welcome-banner" aria-labelledby="welcomeHeading">
+        <div class="welcome-content">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                PLAYER COMMAND CENTER
+            </div>
+
+            <h1 id="welcomeHeading">
+                Welcome back,
+                <span class="gradient-text" th:text="${username}">Player</span>
+            </h1>
+
+            <p class="welcome-subtitle">
+                Create multiplayer rooms, invite friends, and prepare for technical quiz battles.
+            </p>
+
+            <div class="welcome-meta">
+                <div class="meta-chip">
+                    <span>Email:</span>
+                    <strong sec:authentication="name">player@example.com</strong>
+                </div>
+                <div class="meta-chip">
+                    <span>Username:</span>
+                    <strong th:text="${username}">player</strong>
+                </div>
+                <div class="meta-chip">
+                    <span>Role:</span>
+                    <strong th:text="${role}">PLAYER</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-status-card">
+            <span class="welcome-status-label">ACCOUNT STATUS</span>
+            <strong>Authenticated Session</strong>
+            <p>Your Quiz Arena account is active.</p>
+        </div>
+    </section>
+
+    <!-- ARENA MODES -->
+    <section aria-labelledby="arenaActionsHeading">
+        <div class="dash-section-header">
+            <h2 id="arenaActionsHeading">Arena Modes</h2>
+            <span class="status-badge badge-active">Room System Active</span>
+        </div>
+
+        <div class="action-grid">
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <div class="card-icon">⚔️</div>
+                    <span class="status-badge badge-soon">Coming Soon</span>
+                </div>
+                <h3>Play Quiz</h3>
+                <p class="dash-card-desc">
+                    Compete in timed technical quiz rounds covering Java, DSA,
+                    databases, and programming.
+                </p>
+                <button type="button" class="btn btn-disabled btn-full" disabled>
+                    Play Quiz (Coming Soon)
+                </button>
+            </article>
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <div class="card-icon">🔑</div>
+                    <span class="status-badge badge-active">Available</span>
+                </div>
+                <h3>Join Room</h3>
+                <p class="dash-card-desc">
+                    Enter a six-character room code shared by your friend
+                    to join their multiplayer lobby.
+                </p>
+                <a th:href="@{/rooms/join}" class="btn btn-full">
+                    Join Room
+                </a>
+            </article>
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <div class="card-icon">🏟️</div>
+                    <span class="status-badge badge-active">Available</span>
+                </div>
+                <h3>Create Room</h3>
+                <p class="dash-card-desc">
+                    Host your own multiplayer lobby, select the maximum
+                    number of players, and invite friends.
+                </p>
+                <a th:href="@{/rooms/create}" class="btn btn-full">
+                    Create Room
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- MY ROOMS -->
+    <section style="margin-top:30px;">
+        <article class="dash-card">
+            <div class="card-top-row">
+                <h3>My Rooms</h3>
+                <span class="status-badge badge-active">Available</span>
+            </div>
+
+            <p class="dash-card-desc">
+                View rooms you have created or joined and return to their lobbies.
+            </p>
+
+            <a th:href="@{/rooms/my-rooms}" class="btn btn-full">
+                View My Rooms
+            </a>
+        </article>
+    </section>
+
+    <!-- LOWER GRID -->
+    <section class="dash-lower-grid">
+
+        <div class="dash-column">
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <h3>My Statistics</h3>
+                    <span class="status-badge badge-soon">Coming Soon</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-tile">
+                        <span>Matches Played</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Total Score</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Win Rate</span>
+                        <strong>—</strong>
+                    </div>
+                    <div class="stat-tile">
+                        <span>Best Rank</span>
+                        <strong>—</strong>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">📊</div>
+                    <strong>Statistics Tracking Not Active Yet</strong>
+                    <p>Match metrics will appear after quiz gameplay is implemented.</p>
+                </div>
+            </article>
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <h3>Recent Matches</h3>
+                    <span class="status-badge badge-soon">Coming Soon</span>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">🎮</div>
+                    <strong>No Match History Yet</strong>
+                    <p>Your completed quiz matches will appear here.</p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="dash-column">
+
+            <article class="dash-card profile-card">
+                <div class="card-top-row">
+                    <h3>Player Profile</h3>
+                    <span class="status-badge badge-active">Active</span>
+                </div>
+
+                <div class="profile-header">
+                    <div class="profile-avatar"
+                         th:text="${!#strings.isEmpty(username) ? #strings.substring(username, 0, 1) : 'P'}">P</div>
+                    <div class="profile-title">
+                        <strong th:text="${fullName}">Player Name</strong>
+                        <span th:text="'@' + ${username}">@username</span>
+                    </div>
+                </div>
+
+                <div class="profile-details">
+                    <div class="profile-row">
+                        <span>Authenticated Email</span>
+                        <strong sec:authentication="name">player@example.com</strong>
+                    </div>
+                    <div class="profile-row">
+                        <span>Username</span>
+                        <strong th:text="${username}">player</strong>
+                    </div>
+                    <div class="profile-row">
+                        <span>Role</span>
+                        <strong th:text="${role}">PLAYER</strong>
+                    </div>
+                    <div class="profile-row">
+                        <span>Member Since</span>
+                        <strong th:text="${joinedDate}">—</strong>
+                    </div>
+                </div>
+
+                <form th:action="@{/logout}" method="post" class="dash-logout-form">
+                    <button type="submit" class="btn btn-outline btn-full">
+                        Sign Out of Session
+                    </button>
+                </form>
+            </article>
+
+            <article class="dash-card">
+                <div class="card-top-row">
+                    <h3>Leaderboard</h3>
+                    <span class="status-badge badge-soon">Coming Soon</span>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">🏆</div>
+                    <strong>Global Rankings Coming Soon</strong>
+                    <p>Player rankings will appear after competitive matches are implemented.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<script th:src="@{/js/theme.js}"></script>
+</body>
+</html>
